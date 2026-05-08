@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.db
+.aidlc-rule-details/
+aidlc-docs/
+backend/prisma/migrations/
+backend/prisma/dev.db

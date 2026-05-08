@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id                  String               @id @default(uuid())
+  email               String               @unique
+  passwordHash        String
+  createdAt           DateTime             @default(now())
+  items               Item[]
+  notificationSetting NotificationSetting?
+}
+
+model Item {
+  id              String           @id @default(uuid())
+  userId          String
+  name            String
+  emoji           String?
+  purchaseUrl     String?
+  createdAt       DateTime         @default(now())
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purchaseRecords PurchaseRecord[]
+}
+
+model PurchaseRecord {
+  id          String   @id @default(uuid())
+  itemId      String
+  purchasedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  item        Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
+
+model NotificationSetting {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  pushEnabled Boolean  @default(true)
+  nightMode   Boolean  @default(true)
+  pushToken   String?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
